@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#087b43"><title>Bright Bihar Store</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f4;color:#18251d;font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,#087b43,#16a05d);color:white;padding:22px 18px 18px;border-radius:0 0 22px 22px}
+.brand{font-size:22px;font-weight:800;letter-spacing:.4px}.tag{font-size:12px;opacity:.9;margin-top:4px}
+.search{margin-top:18px;background:white;color:#777;padding:13px 14px;border-radius:12px;font-size:14px}
+main{padding:16px}.banner{background:#e1f4e8;border-radius:16px;padding:16px;margin-bottom:18px}
+.banner b{font-size:18px;color:#075b32}.banner p{font-size:12px;margin:7px 0 0;color:#42634e}
+h3{font-size:17px;margin:18px 0 12px}.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.cat{background:white;border-radius:13px;padding:12px 4px;text-align:center;font-size:11px;box-shadow:0 2px 8px #18351b0b}.emoji{font-size:25px;display:block;margin-bottom:6px}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.product{background:white;border-radius:14px;padding:12px;box-shadow:0 2px 9px #18351b0b}
+.pic{height:88px;background:#f0f7f1;border-radius:10px;display:grid;place-items:center;font-size:43px}
+.name{font-size:13px;font-weight:700;margin:10px 0 5px}.weight{font-size:11px;color:#778078}.price{font-weight:800;color:#087b43;margin:9px 0}
+button{border:0;background:#087b43;color:white;border-radius:9px;padding:9px 12px;font-weight:700;width:100%}
+nav{position:sticky;bottom:0;background:white;border-top:1px solid #e4e9e4;display:flex;justify-content:space-around;padding:11px 4px;color:#087b43;font-size:12px}
+.cart{background:#fff3d9;color:#815000;border-radius:10px;padding:11px;margin:14px 0;font-size:13px}
+.note{font-size:10px;color:#7d877e;text-align:center;margin:18px}
+</style></head><body>
+<header><div class="brand">🛒 BRIGHT BIHAR STORE</div><div class="tag">बिहार का अपना ऑनलाइन स्टोर</div>
+<div class="search">🔍  आटा, चावल, तेल और बहुत कुछ खोजें...</div></header>
+<main><div class="banner"><b>घर बैठे किराना मंगाएँ!</b><p>रोज़मर्रा का सामान, अब आपके मोबाइल पर।</p></div>
+<h3>श्रेणियाँ</h3><div class="cats">
+<div class="cat"><span class="emoji">🌾</span>आटा & चावल</div><div class="cat"><span class="emoji">🥣</span>दालें</div><div class="cat"><span class="emoji">🛢️</span>तेल</div><div class="cat"><span class="emoji">🧂</span>मसाले</div>
+<div class="cat"><span class="emoji">🥬</span>सब्ज़ियाँ</div><div class="cat"><span class="emoji">🍎</span>फल</div><div class="cat"><span class="emoji">🥛</span>डेयरी</div><div class="cat"><span class="emoji">🍪</span>स्नैक्स</div></div>
+<h3>लोकप्रिय सामान</h3><div class="products" id="products"></div>
+<div class="cart" id="cart">🛍️ आपका कार्ट खाली है</div>
+<div class="note">DEMO APP • ऑर्डर और पेमेंट वास्तविक नहीं हैं</div></main>
+<nav><span>🏠 होम</span><span>▦ कैटेगरी</span><span>🛒 कार्ट</span><span>👤 प्रोफाइल</span></nav>
+<script>
+const items=[['चावल','5 kg','₹299','🍚'],['आटा','5 kg','₹210','🌾'],['अरहर दाल','1 kg','₹145','🥣'],['सरसों तेल','1 L','₹165','🛢️'],['हल्दी पाउडर','200 g','₹45','🟡'],['चीनी','1 kg','₹48','🍬']];
+let count=0,total=0;
+document.getElementById('products').innerHTML=items.map((p,i)=>`<div class="product"><div class="pic">${p[3]}</div><div class="name">${p[0]}</div><div class="weight">${p[1]}</div><div class="price">${p[2]}</div><button onclick="add(${i})">+ कार्ट में डालें</button></div>`).join('');
+function add(i){count++;total+=Number(items[i][2].replace('₹',''));document.getElementById('cart').textContent=`🛍️ ${count} आइटम कार्ट में • कुल ₹${total} (डेमो)`;}
+</script></body></html>
